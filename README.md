@@ -49,7 +49,8 @@ micras_apply_warnings(robot WERROR ${ROBOT_WERROR})
 |---|---|---|
 | `MICRAS_LIB_NAV`, `MICRAS_LIB_COMM` | `ON` | Add the library; core is always added |
 | `MICRAS_LIB_HAL` | `ON` | Add `micras_hal` |
-| `MICRAS_LIB_PROXY` | `ON` | Add `micras_proxy`, which fetches `lsm6dsv-pid`; forced off without the HAL |
+| `MICRAS_LIB_HAL_CRC`, `MICRAS_LIB_HAL_FMAC`, `MICRAS_LIB_HAL_SPI` | `ON` | Compile the class of that peripheral on the stm32 backend; off for a board that does not use it |
+| `MICRAS_LIB_PROXY` | `ON` | Add `micras_proxy`, which fetches `lsm6dsv-pid`; forced off without the HAL or one of the three peripherals |
 | `MICRAS_LIB_HAL_BACKEND` | `stm32` | `stm32` or `host` |
 | `MICRAS_LIB_STM32_FAMILY` | empty | `h7` or `g4`; read from the board target's device macro when empty |
 | `MICRAS_LIB_CUBE_TARGET` | `stm32cubemx` | The board target the HAL links, on every backend |
@@ -70,7 +71,8 @@ A consumer of the stm32 backend:
    `STM32_Drivers` in the reference project) are linked into every executable: they hold the vector
    table, the interrupt handlers and the `MX_*_Init` functions.
 2. Enables in `stm32xx_hal_conf.h` every module the headers name: ADC, CRC, FMAC, SPI, TIM, UART,
-   FLASH, DMA, RCC and GPIO.
+   FLASH, DMA, RCC and GPIO. CRC, FMAC and SPI may stay disabled when their `MICRAS_LIB_HAL_*` option
+   is `OFF`.
 3. Keeps `USE_HAL_ADC_REGISTER_CALLBACKS` and `USE_HAL_SPI_REGISTER_CALLBACKS` at 0. micras-lib
    defines `HAL_ADC_ConvCpltCallback`, `HAL_ADC_ErrorCallback`, `HAL_SPI_TxRxCpltCallback` and
    `HAL_SPI_ErrorCallback`, and the consumer must not. They win over the vendor's weak defaults because
