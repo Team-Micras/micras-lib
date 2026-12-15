@@ -52,6 +52,15 @@ if(MICRAS_LIB_HAL_BACKEND STREQUAL "stm32")
         stm32/${MICRAS_HAL_FAMILY}/src/*.cpp
     )
 
+    # The vendor HAL declares a peripheral's types only when the Cube project enables its module
+    foreach(PERIPHERAL crc fmac spi)
+        string(TOUPPER ${PERIPHERAL} PERIPHERAL_OPTION)
+
+        if(NOT MICRAS_LIB_HAL_${PERIPHERAL_OPTION})
+            list(REMOVE_ITEM MICRAS_HAL_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/stm32/src/${PERIPHERAL}.cpp)
+        endif()
+    endforeach()
+
     target_include_directories(micras_hal PUBLIC
         stm32/${MICRAS_HAL_FAMILY}/include
     )

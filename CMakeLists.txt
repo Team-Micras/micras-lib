@@ -58,7 +58,11 @@ include(CMakeDependentOption)
 option(MICRAS_LIB_NAV "Add micras_nav" ON)
 option(MICRAS_LIB_COMM "Add micras_comm" ON)
 option(MICRAS_LIB_HAL "Add micras_hal" ON)
-cmake_dependent_option(MICRAS_LIB_PROXY "Add micras_proxy, which fetches lsm6dsv-pid" ON "MICRAS_LIB_HAL" OFF)
+option(MICRAS_LIB_HAL_CRC "Compile the CRC class of the stm32 backend" ON)
+option(MICRAS_LIB_HAL_FMAC "Compile the FMAC class of the stm32 backend" ON)
+option(MICRAS_LIB_HAL_SPI "Compile the SPI class of the stm32 backend" ON)
+cmake_dependent_option(MICRAS_LIB_PROXY "Add micras_proxy, which fetches lsm6dsv-pid" ON
+    "MICRAS_LIB_HAL;MICRAS_LIB_HAL_CRC;MICRAS_LIB_HAL_FMAC;MICRAS_LIB_HAL_SPI" OFF)
 
 set(MICRAS_LIB_HAL_BACKEND "stm32" CACHE STRING "Backend of micras_hal: stm32 or host")
 set_property(CACHE MICRAS_LIB_HAL_BACKEND PROPERTY STRINGS stm32 host)
