@@ -70,8 +70,10 @@ bool TWallObserver<width, height>::update(
             }
 
             count = static_cast<int8_t>(std::min<int16_t>(count + 1, this->config.votes_to_decide));
-        } else if (not reading.saturated and (not reading.valid or reading.distance > hit.range + tolerance) and
-                   hit.range <= this->config.detection_range) {
+        } else if (
+            not reading.saturated and (not reading.valid or reading.distance > hit.range + tolerance) and
+            hit.range <= this->config.detection_range
+        ) {
             count = static_cast<int8_t>(std::max<int16_t>(count - 1, -this->config.votes_to_decide));
         } else {
             continue;
